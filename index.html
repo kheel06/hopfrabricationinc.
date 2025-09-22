@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOP Fabrication Inc.</title>
+  <meta name="description" content="Professional fabrication services specializing in collapsible carts, mall kiosks, and custom metal fabrication solutions.">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="img/logo-no-bg.png">
+  <link rel="apple-touch-icon" href="img/logo-no-bg.png">
+  <link rel="shortcut icon" href="img/logo-no-bg.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <header class="fixed w-full bg-transparent z-50 transition-all duration-300">
+    <div id="navbar-container" class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <!-- Mobile Menu Button - Left Side -->
+      <button id="mobile-menu-button" class="lg:hidden text-gray-800 hover:text-blue-600 p-2">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+      
+      <!-- Company Name + Inline SVG Logo - Center on mobile, left on desktop -->
+      <div class="flex items-center flex-1 justify-center lg:justify-start">
+        <a href="#home" class="flex items-center space-x-2">
+          <svg class="brand-logo shrink-0" width="28" height="28" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" aria-label="HOP Fabrications Logo">
+            <g fill="none" fill-rule="evenodd">
+              <!-- Roof (gold) -->
+              <path d="M50 210 L250 95 L450 210 L450 250 L250 135 L50 250 Z" fill="#bd8f1d"/>
+              <!-- Pillars and base (dark gray) -->
+              <path d="M115 220 L155 220 L155 390 L115 390 Z" fill="#2b2e35"/>
+              <path d="M165 220 L205 220 L205 405 L165 405 Z" fill="#2b2e35"/>
+              <path d="M215 220 L255 220 L255 418 L215 418 Z" fill="#2b2e35"/>
+              <!-- Inner slanted lines -->
+              <path d="M165 220 L255 170 L275 185 L205 225 Z" fill="#2b2e35"/>
+              <path d="M115 220 L245 150 L265 165 L155 225 Z" fill="#2b2e35"/>
+              <!-- Floor extension -->
+              <path d="M255 420 L460 430 L255 430 Z" fill="#2b2e35"/>
+            </g>
+          </svg>
+          <span class="font-bold text-xl sm:text-2xl">HOP Fabrications Inc.</span>
+        </a>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex space-x-8 items-center">
+        <a href="#home" class="text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium">Home</a>
+        <a href="#services" class="text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium">Services</a>
+        <a href="#projects" class="text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium">Projects</a>
+        <a href="#brands" class="text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium">Brands</a>
+        <a href="#about" class="text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium">About</a>
+        <a href="#contact" class="text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium">Contact</a>
+        <button id="theme-toggle" class="ml-4 rounded-lg border border-gray-200/60 px-3 py-2 hover:bg-gray-100 transition-colors duration-200 flex items-center gap-2" aria-label="Toggle theme">
+          <i data-lucide="moon" class="w-5 h-5" id="icon-moon"></i>
+          <i data-lucide="sun" class="w-5 h-5 hidden" id="icon-sun"></i>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Menu - Left Side Panel -->
+    <div id="mobile-menu" class="lg:hidden fixed left-0 top-0 h-full w-80 bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-[60]">
+      <div class="p-6">
+        <!-- Close Button -->
+        <div class="flex justify-end mb-8">
+          <button id="mobile-menu-close" class="text-gray-600 hover:text-gray-800 p-2">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+        
+        <!-- Navigation Links -->
+        <nav class="space-y-6">
+          <a href="#home" class="block text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium py-3 text-lg border-b border-gray-100">Home</a>
+          <a href="#services" class="block text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium py-3 text-lg border-b border-gray-100">Services</a>
+          <a href="#projects" class="block text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium py-3 text-lg border-b border-gray-100">Projects</a>
+          <a href="#brands" class="block text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium py-3 text-lg border-b border-gray-100">Brands</a>
+          <a href="#about" class="block text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium py-3 text-lg border-b border-gray-100">About</a>
+          <a href="#contact" class="block text-gray-800 hover:text-blue-600 transition-colors duration-300 font-medium py-3 text-lg">Contact</a>
+          <button id="theme-toggle-mobile" class="mt-4 w-full rounded-lg border border-gray-200/60 px-4 py-3 hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center gap-2" aria-label="Toggle theme">
+            <i data-lucide="moon" class="w-5 h-5" id="icon-moon-mobile"></i>
+            <i data-lucide="sun" class="w-5 h-5 hidden" id="icon-sun-mobile"></i>
+            <span class="font-medium">Toggle Theme</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-[55] hidden"></div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="pt-20 sm:pt-24 hero-bg min-h-screen flex items-center text-white">
+    <div class="max-w-7xl mx-auto px-4 py-12 sm:py-20 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <div class="fade-left text-center lg:text-left">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight">
+          Professional <span class="text-yellow-400">Fabrication</span> Solutions
+        </h1>
+        <p class="text-lg sm:text-xl mb-6 sm:mb-8 text-gray-200 leading-relaxed">
+          Specializing in collapsible carts, kiosks, and mall kiosks — built to last, designed to impress, and delivered with excellence.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+          <a href="#services" class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 font-semibold text-center">
+            <i class="fas fa-tools mr-2"></i>Our Services
+          </a>
+          <a href="#contact" class="border-2 border-white text-white hover:bg-white hover:text-gray-800 px-6 sm:px-8 py-3 sm:py-4 rounded-lg transition-all duration-300 font-semibold text-center">
+            <i class="fas fa-phone mr-2"></i>Get Quote
+          </a>
+        </div>
+      </div>
+      <div class="fade-right mt-8 lg:mt-0">
+        <div class="relative">
+          <video class="mx-auto hero-media" src="vid/front.mp4" autoplay muted loop playsinline aria-label="Showreel"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-12 sm:py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12 sm:mb-16 fade-up">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-800">Our Services</h2>
+        <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+          We provide comprehensive fabrication solutions tailored to your business needs
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 fade-up">
+          <div class="text-blue-600 text-3xl sm:text-4xl mb-4">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-800">Collapsible Carts</h3>
+          <p class="text-gray-600 mb-6 text-sm sm:text-base">
+            Custom-built collapsible carts designed for easy transport, storage, and maximum durability. Perfect for retail, events, and mobile businesses.
+          </p>
+          <ul class="text-xs sm:text-sm text-gray-500 space-y-2">
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Heavy-duty construction</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Easy fold mechanism</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Custom sizing available</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 fade-up">
+          <div class="text-blue-600 text-3xl sm:text-4xl mb-4">
+            <i class="fas fa-store"></i>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-800">Mall Kiosks</h3>
+          <p class="text-gray-600 mb-6 text-sm sm:text-base">
+            Modern, attractive kiosks that maximize your retail space and create an inviting shopping experience for your customers.
+          </p>
+          <ul class="text-xs sm:text-sm text-gray-500 space-y-2">
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Modular design</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Easy assembly</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Brand customization</li>
+          </ul>
+        </div>
+        <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 fade-up sm:col-span-2 lg:col-span-1">
+          <div class="text-blue-600 text-3xl sm:text-4xl mb-4">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-800">Custom Fabrication</h3>
+          <p class="text-gray-600 mb-6 text-sm sm:text-base">
+            Tailored metal fabrication solutions for your unique requirements. From concept to completion, we bring your vision to life.
+          </p>
+          <ul class="text-xs sm:text-sm text-gray-500 space-y-2">
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Design consultation</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Precision manufacturing</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i>Quality guarantee</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Gallery Section -->
+  <section id="projects" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-16 fade-up">
+        <h2 class="text-4xl font-bold mb-4 text-gray-800">Our Projects</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Showcasing our expertise through completed fabrication projects
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="group cursor-pointer scale-in">
+          <div class="relative overflow-hidden rounded-xl shadow-lg group-hover:shadow-2xl transition-all duration-300">
+            <img src="img/project1.jpg" alt="Project 1" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center project-zoom-trigger" role="button" aria-label="Zoom image" tabindex="0">
+              <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></i>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+              <h3 class="text-white font-bold text-lg">Showcase Project One</h3>
+              <p class="text-gray-200 text-sm">Signature fabrication</p>
+            </div>
+          </div>
+        </div>
+        <div class="group cursor-pointer scale-in">
+          <div class="relative overflow-hidden rounded-xl shadow-lg group-hover:shadow-2xl transition-all duration-300">
+            <img src="img/project2.jpg" alt="Project 2" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center project-zoom-trigger" role="button" aria-label="Zoom image" tabindex="0">
+              <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></i>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+              <h3 class="text-white font-bold text-lg">Showcase Project Two</h3>
+              <p class="text-gray-200 text-sm">Precision-built</p>
+            </div>
+          </div>
+        </div>
+        <div class="group cursor-pointer scale-in">
+          <div class="relative overflow-hidden rounded-xl shadow-lg group-hover:shadow-2xl transition-all duration-300">
+            <img src="img/project3.jpg" alt="Project 3" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center project-zoom-trigger" role="button" aria-label="Zoom image" tabindex="0">
+              <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></i>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+              <h3 class="text-white font-bold text-lg">Showcase Project Three</h3>
+              <p class="text-gray-200 text-sm">Custom solution</p>
+            </div>
+          </div>
+        </div>
+        <div class="group cursor-pointer scale-in">
+          <div class="relative overflow-hidden rounded-xl shadow-lg group-hover:shadow-2xl transition-all duration-300">
+            <img src="img/project4.jpg" alt="Project 4" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center project-zoom-trigger" role="button" aria-label="Zoom image" tabindex="0">
+              <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></i>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+              <h3 class="text-white font-bold text-lg">Showcase Project Four</h3>
+              <p class="text-gray-200 text-sm">Retail-ready build</p>
+            </div>
+          </div>
+        </div>
+        <div class="group cursor-pointer scale-in">
+          <div class="relative overflow-hidden rounded-xl shadow-lg group-hover:shadow-2xl transition-all duration-300">
+            <img src="img/project5.jpg" alt="Project 5" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center project-zoom-trigger" role="button" aria-label="Zoom image" tabindex="0">
+              <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></i>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+              <h3 class="text-white font-bold text-lg">Showcase Project Five</h3>
+              <p class="text-gray-200 text-sm">Durable engineering</p>
+            </div>
+          </div>
+        </div>
+        <div class="group cursor-pointer scale-in">
+          <div class="relative overflow-hidden rounded-xl shadow-lg group-hover:shadow-2xl transition-all duration-300">
+            <img src="img/project6.jpg" alt="Project 6" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center project-zoom-trigger" role="button" aria-label="Zoom image" tabindex="0">
+              <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></i>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+              <h3 class="text-white font-bold text-lg">Showcase Project Six</h3>
+              <p class="text-gray-200 text-sm">Tailored fabrication</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Section -->
+  <section id="brands" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-16 fade-up">
+        <h2 class="text-4xl font-bold mb-4 text-gray-800">Brands We Work With</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Trusted by leading companies across various industries
+        </p>
+      </div>
+      <div class="brand-carousel">
+        <div class="brand-track">
+          <div class="brand-item"><img src="img/brand1.jpg" alt="Brand 1"></div>
+          <div class="brand-item"><img src="img/brand2.jpg" alt="Brand 2"></div>
+          <div class="brand-item"><img src="img/brand3.jpg" alt="Brand 3"></div>
+          <div class="brand-item"><img src="img/brand4.jpg" alt="Brand 4"></div>
+          <div class="brand-item"><img src="img/brand5.jpg" alt="Brand 5"></div>
+          <div class="brand-item"><img src="img/brand6.jpg" alt="Brand 6"></div>
+          <div class="brand-item"><img src="img/brand7.jpg" alt="Brand 7"></div>
+          <div class="brand-item"><img src="img/brand8.jpg" alt="Brand 8"></div>
+          <div class="brand-item"><img src="img/brand9.jpg" alt="Brand 9"></div>
+          <div class="brand-item"><img src="img/brand10.jpg" alt="Brand 10"></div>
+          <div class="brand-item"><img src="img/brand11.jpg" alt="Brand 11"></div>
+          <!-- Duplicate sequence for seamless loop -->
+          <div class="brand-item"><img src="img/brand1.jpg" alt="Brand 1 duplicate"></div>
+          <div class="brand-item"><img src="img/brand2.jpg" alt="Brand 2 duplicate"></div>
+          <div class="brand-item"><img src="img/brand3.jpg" alt="Brand 3 duplicate"></div>
+          <div class="brand-item"><img src="img/brand4.jpg" alt="Brand 4 duplicate"></div>
+          <div class="brand-item"><img src="img/brand5.jpg" alt="Brand 5 duplicate"></div>
+          <div class="brand-item"><img src="img/brand6.jpg" alt="Brand 6 duplicate"></div>
+          <div class="brand-item"><img src="img/brand7.jpg" alt="Brand 7 duplicate"></div>
+          <div class="brand-item"><img src="img/brand8.jpg" alt="Brand 8 duplicate"></div>
+          <div class="brand-item"><img src="img/brand9.jpg" alt="Brand 9 duplicate"></div>
+          <div class="brand-item"><img src="img/brand10.jpg" alt="Brand 10 duplicate"></div>
+          <div class="brand-item"><img src="img/brand11.jpg" alt="Brand 11 duplicate"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12 fade-up">
+        <h2 class="text-4xl font-bold text-gray-800">About HOP Fabrication Inc.</h2>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-left">
+          <img src="img/logo.jpg" alt="HOP Fabrication Inc. Team" class="rounded-xl w-full border border-gray-200">
+        </div>
+        <div class="fade-right">
+          <p class="text-lg text-gray-600 mb-6">
+            We are a registered Philippine-based company, dedicated to delivering comprehensive business solutions tailored to the needs of the food cart industry.
+          </p>
+          <p class="text-lg text-gray-600 mb-8">
+            We provide innovative fabrication services that align seamlessly with the unique requirements of our clients. Our team combines traditional craftsmanship with modern technology to deliver products that exceed expectations in the food cart and retail industry.
+          </p>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-blue-600 mb-2">500+</div>
+              <div class="text-gray-600">Projects Completed</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-blue-600 mb-2">10+</div>
+              <div class="text-gray-600">Years Experience</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-blue-600 mb-2">100%</div>
+              <div class="text-gray-600">Quality Guarantee</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-blue-600 mb-2">24/7</div>
+              <div class="text-gray-600">Customer Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-12 sm:py-16 lg:py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12 sm:mb-16 fade-up">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-gray-800">Get In Touch</h2>
+        <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+          Ready to start your next fabrication project? Contact us today for a free quote.
+        </p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+        <div class="fade-left">
+          <form class="bg-white p-6 sm:p-8 rounded-xl shadow-lg" id="quoteForm">
+            <h3 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-gray-800">Request a Quote</h3>
+            <div class="space-y-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Name *</label>
+                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Project Type</label>
+                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                  <option>Collapsible Cart</option>
+                  <option>Mall Kiosk</option>
+                  <option>Custom Fabrication</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+              </div>
+              <div class="flex justify-center">
+                <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+              </div>
+              <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold transition-colors duration-300">
+                <i class="fas fa-paper-plane mr-2"></i>Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="fade-right">
+          <div class="rounded-xl overflow-hidden shadow-2xl mb-6">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3845.528472467144!2d120.5504731748906!3d15.455980485138111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396c70065a11bf5%3A0xdeeb226ebf15aadb!2sHOP%20Fabrications%20Inc.!5e0!3m2!1sen!2sph!4v1758479228488!5m2!1sen!2sph" 
+              width="100%" 
+              height="450" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg">
+            <h3 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-gray-800">Contact Information</h3>
+            <div class="space-y-3 sm:space-y-4">
+              <div class="flex items-center">
+                <div class="bg-blue-100 rounded-full mr-4 w-12 h-12 flex items-center justify-center">
+                  <i class="fas fa-phone text-blue-600 text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">Phone</p>
+                  <p class="text-gray-600">+63 912 416 2229</p>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="bg-blue-100 rounded-full mr-4 w-12 h-12 flex items-center justify-center">
+                  <i class="fas fa-envelope text-blue-600 text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">Email</p>
+                  <p class="text-gray-600">hopfabricationsinc24@gmail.com</p>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="bg-blue-100 rounded-full mr-4 w-12 h-12 flex items-center justify-center">
+                  <i class="fas fa-map-marker-alt text-blue-600 text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">Address</p>
+                  <p class="text-gray-600">Sitio Centro Brgy Balanti<br>Tarlac, Philippines</p>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="bg-blue-100 rounded-full mr-4 w-12 h-12 flex items-center justify-center">
+                  <i class="fas fa-clock text-blue-600 text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800">Business Hours</p>
+                  <p class="text-gray-600">Mon-Fri: 8:00 AM - 6:00 PM<br>Sat: 9:00 AM - 4:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <img src="img/logo.jpg" alt="HOP Fabrication Inc. Logo" class="h-12 w-auto navbar-logo">
+            <span class="font-bold text-xl text-white">HOP Fabrication Inc.</span>
+          </div>
+          <p class="text-gray-400 mb-4">
+            Crafting premium collapsible carts, kiosks, mall kiosks, and custom fabrication solutions tailored to your business needs.
+          </p>
+          <div class="flex space-x-4">
+            <a href="https://www.facebook.com/profile.php?id=100076836283363" class="text-gray-400 hover:text-white transition-colors duration-300" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-facebook-f text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+              <i class="fab fa-linkedin-in text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">Services</h3>
+          <ul class="space-y-2">
+            <li><a href="#services" class="hover:text-white transition-colors duration-300">Collapsible Carts</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors duration-300">Mall Kiosks</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors duration-300">Custom Fabrication</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors duration-300">Design Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">Company</h3>
+          <ul class="space-y-2">
+            <li><a href="#about" class="hover:text-white transition-colors duration-300">About Us</a></li>
+            <li><a href="#projects" class="hover:text-white transition-colors duration-300">Our Projects</a></li>
+            <li><a href="#brands" class="hover:text-white transition-colors duration-300">Our Clients</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors duration-300">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">Contact Info</h3>
+          <div class="space-y-2">
+            <p><i class="fas fa-phone mr-2"></i>+63 912 416 2229</p>
+            <p><i class="fas fa-envelope mr-2"></i>hopfabricationsinc24@gmail.com</p>
+            <p><i class="fas fa-map-marker-alt mr-2"></i>Sitio Centro Brgy Balanti<br>Tarlac, Philippines</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+        <p>&copy; 2025 HOP Fabrication Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  
+  <!-- Image Lightbox Modal -->
+  <div id="image-lightbox" class="fixed inset-0 bg-black bg-opacity-90 hidden items-center justify-center z-[100]">
+    <button id="image-lightbox-close" aria-label="Close" class="absolute top-4 right-4 text-white text-3xl leading-none">&times;</button>
+    <div class="max-w-[95vw] max-h-[90vh] overflow-hidden relative">
+      <img id="image-lightbox-img" src="" alt="Project preview" class="select-none" draggable="false">
+      <div id="image-lightbox-caption" class="absolute bottom-2 left-2 right-2 text-white text-sm opacity-80"></div>
+    </div>
+  </div>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mobile menu functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenuClose = document.getElementById('mobile-menu-close');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+      const menuIcon = mobileMenuButton.querySelector('i[data-lucide="menu"]');
+      
+      function openMobileMenu() {
+        mobileMenu.classList.remove('-translate-x-full');
+        mobileMenuOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+      
+      function closeMobileMenu() {
+        mobileMenu.classList.add('-translate-x-full');
+        mobileMenuOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      
+      // Open mobile menu
+      mobileMenuButton.addEventListener('click', function() {
+        openMobileMenu();
+      });
+      
+      // Close mobile menu
+      mobileMenuClose.addEventListener('click', function() {
+        closeMobileMenu();
+      });
+      
+      // Close mobile menu when clicking overlay
+      mobileMenuOverlay.addEventListener('click', function() {
+        closeMobileMenu();
+      });
+      
+      // Close mobile menu when clicking on a link
+      const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+      mobileMenuLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          closeMobileMenu();
+        });
+      });
+      
+      // Close mobile menu on escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !mobileMenu.classList.contains('-translate-x-full')) {
+          closeMobileMenu();
+        }
+      });
+    });
+    
+    function onSubmit(token) {
+      // This function will be called when reCAPTCHA is completed
+      document.getElementById("quoteForm").submit();
+    }
+    
+    // Add form validation
+    document.getElementById("quoteForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      // Check if reCAPTCHA is completed
+      if (grecaptcha.getResponse()) {
+        // reCAPTCHA is completed, submit the form
+        alert("Thank you for your quote request! We'll get back to you soon.");
+        // Here you would typically send the form data to your server
+        this.reset();
+        grecaptcha.reset();
+      } else {
+        alert("Please complete the reCAPTCHA verification.");
+      }
+    });
+  </script>
+
+</body>
+</html>

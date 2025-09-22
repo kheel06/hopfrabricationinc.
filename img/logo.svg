@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="HOP Fabrications Logo">
+  <g fill="none">
+    <!-- Roof (gold) -->
+    <path d="M50 210 L250 95 L450 210 L450 250 L250 135 L50 250 Z" fill="#c79a25"/>
+    <!-- Pillars and base (dark gray) -->
+    <path d="M115 220 L155 220 L155 390 L115 390 Z" fill="#2b2e35"/>
+    <path d="M165 220 L205 220 L205 405 L165 405 Z" fill="#2b2e35"/>
+    <path d="M215 220 L255 220 L255 418 L215 418 Z" fill="#2b2e35"/>
+    <!-- Inner slanted lines -->
+    <path d="M165 220 L255 170 L275 185 L205 225 Z" fill="#2b2e35"/>
+    <path d="M115 220 L245 150 L265 165 L155 225 Z" fill="#2b2e35"/>
+    <!-- Floor extension -->
+    <path d="M255 420 L460 430 L255 430 Z" fill="#2b2e35"/>
+  </g>
+</svg>
+
